@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tanvir Mohammad Iqbal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gray:    #c8c9cc;
+      --charcoal:#1e1f22;
+      --white:   #f4f4f2;
+      --mid:     #8a8b8e;
+      --gap:     3px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--gray);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 48px; height: 60px;
+      background: var(--charcoal);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px; color: var(--white);
+      text-decoration: none; letter-spacing: 0.01em;
+    }
+    .nav-logo span { font-style: italic; color: var(--mid); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* HERO — split */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 60px;
+      gap: var(--gap);
+    }
+    .hero-left {
+      background: var(--charcoal);
+      padding: 72px 52px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: 36px;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(44px, 5.8vw, 76px);
+      line-height: 1.06; letter-spacing: -0.02em;
+      color: var(--white); margin-bottom: 32px;
+    }
+    .hero-name em { font-style: italic; color: var(--mid); }
+    .hero-tagline {
+      font-size: 15px; font-weight: 300;
+      color: var(--mid); max-width: 380px;
+      line-height: 1.85; margin-bottom: 48px;
+    }
+    .hero-tagline strong { color: var(--white); font-weight: 500; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: 11px 24px;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .btn-light {
+      background: var(--white); color: var(--charcoal);
+      border: 1px solid var(--white);
+    }
+    .btn-light:hover { background: transparent; color: var(--white); }
+    .btn-ghost-light {
+      background: transparent; color: var(--mid);
+      border: 1px solid #3a3b3e;
+    }
+    .btn-ghost-light:hover { border-color: var(--white); color: var(--white); }
+    .btn-dark {
+      background: var(--charcoal); color: var(--white);
+      border: 1px solid var(--charcoal);
+    }
+    .btn-dark:hover { background: transparent; color: var(--charcoal); }
+
+    .hero-right {
+      background: var(--white);
+      overflow: hidden; position: relative;
+    }
+    .hero-right img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: #b0b1b4;
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .img-placeholder svg { opacity: 0.3; }
+
+    /* GRID WRAPPER */
+    .grid-section {
+      display: grid;
+      gap: var(--gap);
+      padding: var(--gap) 0;
+    }
+    .col-2 { grid-template-columns: 1fr 1fr; }
+    .col-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .col-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+    /* CELLS */
+    .cell {
+      padding: 48px 44px;
+    }
+    .cell-dark  { background: var(--charcoal); color: var(--white); }
+    .cell-light { background: var(--white);    color: var(--charcoal); }
+
+    .cell-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .cell-dark .cell-label  { color: var(--mid); }
+    .cell-light .cell-label { color: #aaa; }
+
+    .cell h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.15; margin-bottom: 20px;
+    }
+    .cell p {
+      font-weight: 300; line-height: 1.8; font-size: 14px;
+    }
+    .cell-dark  p { color: var(--mid); }
+    .cell-light p { color: #666; }
+    .cell-dark  p strong { color: var(--white); font-weight: 500; }
+    .cell-light p strong { color: var(--charcoal); font-weight: 500; }
+
+    /* PHOTO CELL */
+    .cell-photo {
+      padding: 0; overflow: hidden; min-height: 360px;
+    }
+    .cell-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    /* STAT CELLS */
+    .cell-stat { padding: 40px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(48px, 5vw, 72px);
+      line-height: 1; display: block;
+    }
+    .stat-label {
+      font-size: 12px; font-weight: 300; letter-spacing: 0.04em; margin-top: 10px;
+    }
+    .cell-dark .stat-label  { color: var(--mid); }
+    .cell-light .stat-label { color: #999; }
+
+    /* WHAT I DO cards */
+    .what-icon { font-size: 24px; margin-bottom: 16px; display: block; }
+    .what-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px; margin-bottom: 10px;
+    }
+    .what-body { font-size: 13px; font-weight: 300; line-height: 1.75; }
+    .cell-dark .what-body  { color: var(--mid); }
+    .cell-light .what-body { color: #777; }
+
+    /* BUILD CARD */
+    .build-img-wrap {
+      aspect-ratio: 16/9; overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .build-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .build-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
+    .cell-dark .build-placeholder  { background: #2a2b2f; }
+    .cell-light .build-placeholder { background: #eaeae8; }
+    .build-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px; margin-bottom: 8px;
+    }
+    .build-desc { font-size: 13px; font-weight: 300; line-height: 1.7; margin-bottom: 14px; }
+    .cell-dark .build-desc  { color: var(--mid); }
+    .cell-light .build-desc { color: #777; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 8px;
+    }
+    .cell-dark .tag  { background: #2a2b2f; color: var(--mid); }
+    .cell-light .tag { background: #eaeae8; color: #888; }
+
+    /* CONTENT CELL */
+    .series-list { margin-top: 28px; display: flex; flex-direction: column; gap: var(--gap); }
+    .series-row {
+      padding: 16px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid;
+    }
+    .cell-dark .series-row  { border-color: #2e2f33; }
+    .cell-light .series-row { border-color: #e0e0de; }
+    .series-name { font-size: 14px; font-weight: 500; }
+    .series-sub  { font-size: 12px; font-weight: 300; margin-top: 2px; }
+    .cell-dark .series-sub  { color: var(--mid); }
+    .cell-light .series-sub { color: #999; }
+    .series-status {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 10px; border: 1px solid; white-space: nowrap; flex-shrink: 0;
+    }
+    .cell-dark  .series-status         { border-color: #3a3b3e; color: var(--mid); }
+    .cell-dark  .series-status.active  { border-color: var(--white); color: var(--white); }
+    .cell-light .series-status         { border-color: #ccc; color: #999; }
+    .cell-light .series-status.active  { border-color: var(--charcoal); color: var(--charcoal); }
+
+    /* DISCORD ROLES */
+    .role-list { margin-top: 24px; display: flex; flex-direction: column; gap: 1px; }
+    .role-row {
+      padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .cell-dark .role-row  { background: #2a2b2f; }
+    .cell-light .role-row { background: #eaeae8; }
+    .role-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .cell-dark .role-dot  { background: var(--white); }
+    .cell-light .role-dot { background: var(--charcoal); }
+    .role-name { font-size: 13px; font-weight: 500; }
+    .role-sub  { font-size: 12px; font-weight: 300; margin-top: 2px; }
+    .cell-dark .role-sub  { color: var(--mid); }
+    .cell-light .role-sub { color: #999; }
+
+    /* SKILL CELL */
+    .skill-group { margin-bottom: 28px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-title {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cell-dark  .skill-group-title { color: var(--mid); }
+    .cell-light .skill-group-title { color: #aaa; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12px; font-weight: 300; padding: 5px 11px;
+    }
+    .cell-dark .chip  { background: #2a2b2f; color: var(--white); }
+    .cell-light .chip { background: #eaeae8; color: var(--charcoal); }
+
+    /* SOCIAL CELLS */
+    .social-cell {
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 200px; transition: background .2s;
+    }
+    .social-cell.dark  { background: var(--charcoal); }
+    .social-cell.light { background: var(--white); }
+    .social-cell.dark:hover  { background: #111; }
+    .social-cell.light:hover { background: #eaeae8; }
+    .social-platform {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .social-cell.dark  .social-platform { color: var(--mid); }
+    .social-cell.light .social-platform { color: #aaa; }
+    .social-handle {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px; line-height: 1.1; margin: 16px 0 10px;
+    }
+    .social-cell.dark  .social-handle { color: var(--white); }
+    .social-cell.light .social-handle { color: var(--charcoal); }
+    .social-desc { font-size: 12px; font-weight: 300; flex: 1; }
+    .social-cell.dark  .social-desc { color: var(--mid); }
+    .social-cell.light .social-desc { color: #999; }
+    .social-arrow { font-size: 20px; align-self: flex-end; margin-top: 24px; }
+    .social-cell.dark  .social-arrow { color: #3a3b3e; }
+    .social-cell.light .social-arrow { color: #ccc; }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: var(--gap);
+    }
+    footer p { font-size: 12px; color: var(--mid); letter-spacing: 0.04em; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero, .col-2, .col-3, .col-4 { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 24px; }
+      .hero-right { min-height: 300px; }
+      .cell { padding: 36px 24px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Tanvir <span>Mohammad Iqbal</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#builds">Builds</a></li>
+    <li><a href="#content">Content</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="margin-top:0">
+  <div class="hero-left reveal">
+    <p class="hero-eyebrow">Based in Bangladesh</p>
+    <h1 class="hero-name">Tanvir<br><em>Mohammad</em><br>Iqbal</h1>
+    <p class="hero-tagline">
+      <strong>Web3 Researcher. On-chain Builder. Content Creator.</strong><br>
+      I research protocols, ship dApps, grind communities, and run long-form content series for multiple projects at once.
+    </p>
+    <div class="hero-actions">
+      <a href="#builds" class="btn btn-light">View Builds</a>
+      <a href="#connect" class="btn btn-ghost-light">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right reveal">
+    <img src="profile.jpg" alt="Tanvir Mohammad Iqbal">
+  </div>
+</div>
+
+<!-- ABOUT + STATS -->
+<section id="about">
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-light">
+      <p class="cell-label">About</p>
+      <h2>Researcher, Builder and Community Player</h2>
+      <p>Deep in Web3 since <strong>2022</strong>, I have participated in 100+ early-stage protocol campaigns across 40+ blockchain networks. From testnets to mainnet launches, I am usually one of the first people in.</p>
+      <p style="margin-top:14px">I build real dApps, deploy smart contracts, write bots, and run <strong>long-form content series</strong> for multiple projects simultaneously on Twitter. On Discord, I grind levels, hold roles, and moderate communities.</p>
+      <div style="margin-top:32px">
+        <a href="#connect" class="btn btn-dark">Work With Me</a>
+      </div>
+    </div>
+    <div class="cell-photo reveal">
+      <img src="banner.jpg" alt="Tanvir Mohammad Iqbal" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+  </div>
+
+  <div class="grid-section col-3 reveal">
+    <div class="cell cell-stat cell-dark">
+      <span class="stat-num">100+</span>
+      <span class="stat-label">Protocol campaigns participated</span>
+    </div>
+    <div class="cell cell-stat cell-light">
+      <span class="stat-num">40+</span>
+      <span class="stat-label">Blockchain networks explored</span>
+    </div>
+    <div class="cell cell-stat cell-dark">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Years active in Web3</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section>
+  <div class="grid-section col-4 reveal">
+    <div class="cell cell-light">
+      <span class="what-icon">🔍</span>
+      <div class="what-title">Protocol Research</div>
+      <p class="what-body">Deep-diving into early-stage protocols, testnets, and ecosystem campaigns. Finding signal early and documenting it clearly.</p>
+    </div>
+    <div class="cell cell-dark">
+      <span class="what-icon">⚙️</span>
+      <div class="what-title">On-chain Building</div>
+      <p class="what-body">Deploying smart contracts, dApps, bots, and tools on EVM and non-EVM networks. Vibe coding meets real on-chain results.</p>
+    </div>
+    <div class="cell cell-light">
+      <span class="what-icon">✍️</span>
+      <div class="what-title">KOL Content Series</div>
+      <p class="what-body">Running parallel long-form Twitter series for multiple projects at once. Daily threads, ecosystem breakdowns, community storytelling.</p>
+    </div>
+    <div class="cell cell-dark">
+      <span class="what-icon">🎮</span>
+      <div class="what-title">Discord Grind</div>
+      <p class="what-body">Level grinding, role holding, moderation, and building reputation across multiple server communities from the inside.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDS -->
+<section id="builds">
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-dark" style="padding-bottom:0; padding-top:40px">
+      <p class="cell-label">Things I Built</p>
+      <h2>Projects I designed and built myself</h2>
+      <p>Every project here was conceived, built, deployed, and tested by me. From AI chatbots to staking protocols to on-chain bots.</p>
+    </div>
+    <div class="cell cell-light" style="padding-bottom:0; padding-top:40px">
+      <div class="build-img-wrap">
+        <img src="cult-siggy.jpg" alt="CULT SIGGY" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="build-name">CULT SIGGY Chatbot</div>
+      <p class="build-desc">A 4-mood AI chatbot built for Ritual's Soul Forge contest. Ritual-themed UI with a black cat mascot persona, deployed on Vercel.</p>
+      <div class="tags">
+        <span class="tag">Ritual</span><span class="tag">AI</span><span class="tag">React</span><span class="tag">Vercel</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-light">
+      <div class="build-img-wrap">
+        <img src="gritual.jpg" alt="gRitual" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="build-name">gRitual Daily Check-in App</div>
+      <p class="build-desc">On-chain daily check-in dApp on Ritual Chain testnet (Chain ID 1979). Supabase backend, Cloudflare Pages deployment, Ritual Foundation brand UI.</p>
+      <div class="tags">
+        <span class="tag">Ritual</span><span class="tag">Supabase</span><span class="tag">Cloudflare</span>
+      </div>
+    </div>
+    <div class="cell cell-dark">
+      <div class="build-img-wrap">
+        <img src="inferstake.jpg" alt="InferStake" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="build-name">InferStake</div>
+      <p class="build-desc">A staking protocol on Ritual Chain testnet. Debugged and redeployed multiple times to fix reward calculation bugs caused by testnet timestamp inflation.</p>
+      <div class="tags">
+        <span class="tag">Solidity</span><span class="tag">DeFi</span><span class="tag">Ritual</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-dark">
+      <div class="build-name">NFT Minting Bot</div>
+      <p class="build-desc">An automated NFT minting bot built with ethers.js v6. Deployed on VPS for low-latency execution across any chain.</p>
+      <div class="tags">
+        <span class="tag">NFT</span><span class="tag">Ethers.js</span><span class="tag">Any Chain</span><span class="tag">Bot</span>
+      </div>
+    </div>
+    <div class="cell cell-light" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+      <p class="cell-label">More Builds</p>
+      <h2>Multiple projects, always shipping</h2>
+      <p>Beyond these highlighted builds, I am always deploying, testing, and iterating across different networks and ecosystems.</p>
+      <a href="https://github.com/tanviriqbal978" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:28px">View GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section id="content">
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-dark">
+      <p class="cell-label">Content Work</p>
+      <h2>Long-form Series for Multiple Projects</h2>
+      <p>I run parallel content series on Twitter for multiple blockchain projects at once. Each series goes deep into the ecosystem with daily threads, protocol breakdowns, and original research. Multiple active series running simultaneously.</p>
+      <a href="https://twitter.com/tanviriqbal0" target="_blank" rel="noopener" class="btn btn-light" style="margin-top:28px">View on Twitter</a>
+    </div>
+    <div class="cell cell-light" style="padding:0; overflow:hidden;">
+      <img src="banner.jpg" alt="Content" style="width:100%; height:100%; object-fit:cover; display:block; min-height:300px;">
+    </div>
+  </div>
+</section>
+
+<!-- DISCORD -->
+<section>
+  <div class="grid-section col-2 reveal">
+    <div class="cell cell-light">
+      <p class="cell-label">Discord</p>
+      <h2>Community Grinder and Moderator</h2>
+      <p>Discord is not just a chat app for me. I actively grind levels, hold server roles, moderate communities, and build long-term reputation across multiple project servers.</p>
+      <a href="https://discord.com/users/tanvirmiqbal" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:28px">tanvirmiqbal</a>
+    </div>
+    <div class="cell cell-dark">
+      <p class="cell-label">Roles and Activities</p>
+      <div class="role-list">
+        <div class="role-row">
+          <div class="role-dot"></div>
+          <div>
+            <div class="role-name">Level Grinding</div>
+            <div class="role-sub">Consistent daily activity across multiple servers</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-dot"></div>
+          <div>
+            <div class="role-name">Server Moderation</div>
+            <div class="role-sub">Community management and rule enforcement</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-dot"></div>
+          <div>
+            <div class="role-name">Role Acquisition</div>
+            <div class="role-sub">Earning verified, OG, contributor roles across projects</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-dot"></div>
+          <div>
+            <div class="role-name">Community Building</div>
+            <div class="role-sub">Helping onboard and support new members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="grid-section col-3 reveal">
+    <div class="cell cell-dark">
+      <p class="cell-label">Research</p>
+      <div class="skill-chips">
+        <span class="chip">Protocol Research</span>
+        <span class="chip">Tokenomics</span>
+        <span class="chip">On-chain Data</span>
+        <span class="chip">Beta Testing</span>
+        <span class="chip">Airdrop Campaigns</span>
+      </div>
+    </div>
+    <div class="cell cell-light">
+      <p class="cell-label">Content and KOL</p>
+      <div class="skill-chips">
+        <span class="chip">Twitter Threads</span>
+        <span class="chip">Multi-project Series</span>
+        <span class="chip">Graphic Design</span>
+        <span class="chip">Canva / Figma</span>
+        <span class="chip">Community Storytelling</span>
+      </div>
+    </div>
+    <div class="cell cell-dark">
+      <p class="cell-label">Building</p>
+      <div class="skill-chips">
+        <span class="chip">React / Next.js</span>
+        <span class="chip">Ethers.js v6</span>
+        <span class="chip">Solidity</span>
+        <span class="chip">Supabase</span>
+        <span class="chip">Vercel / Cloudflare</span>
+      </div>
+    </div>
+    <div class="cell cell-light">
+      <p class="cell-label">Trading and DeFi</p>
+      <div class="skill-chips">
+        <span class="chip">Memecoin Trading</span>
+        <span class="chip">PumpFun / PumpSwap</span>
+        <span class="chip">Axiom Trade</span>
+        <span class="chip">Solana Ecosystem</span>
+      </div>
+    </div>
+    <div class="cell cell-dark">
+      <p class="cell-label">Networks</p>
+      <div class="skill-chips">
+        <span class="chip">Ethereum / Base</span>
+        <span class="chip">Solana</span>
+        <span class="chip">Ritual Chain</span>
+        <span class="chip">Optimism</span>
+        <span class="chip">40+ Networks</span>
+      </div>
+    </div>
+    <div class="cell cell-light">
+      <p class="cell-label">Community</p>
+      <div class="skill-chips">
+        <span class="chip">Discord Moderation</span>
+        <span class="chip">Level Grinding</span>
+        <span class="chip">Role Management</span>
+        <span class="chip">VPS Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="grid-section col-3 reveal">
+    <a href="https://twitter.com/tanviriqbal0" target="_blank" rel="noopener" class="cell social-cell dark" style="padding:40px 36px">
+      <div>
+        <div class="social-platform">Twitter / X</div>
+        <div class="social-handle">@tanviriqbal0</div>
+        <div class="social-desc">Long-form content series, ecosystem threads, and daily Web3 coverage</div>
+      </div>
+      <div class="social-arrow">↗</div>
+    </a>
+    <a href="https://github.com/tanviriqbal978" target="_blank" rel="noopener" class="cell social-cell light" style="padding:40px 36px">
+      <div>
+        <div class="social-platform">GitHub</div>
+        <div class="social-handle">tanviriqbal978</div>
+        <div class="social-desc">On-chain builds, dApps, smart contracts, and bots</div>
+      </div>
+      <div class="social-arrow">↗</div>
+    </a>
+    <a href="https://discord.com/users/tanvirmiqbal" target="_blank" rel="noopener" class="cell social-cell dark" style="padding:40px 36px">
+      <div>
+        <div class="social-platform">Discord</div>
+        <div class="social-handle">tanvirmiqbal</div>
+        <div class="social-desc">Active across multiple Web3 project communities</div>
+      </div>
+      <div class="social-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tanvir Mohammad Iqbal &nbsp; Bangladesh</p>
+  <p>Web3 Researcher &nbsp; Builder &nbsp; KOL &nbsp; 2025</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+    </html>
